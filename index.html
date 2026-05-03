@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200">
+    <title>VITAL HONGOS</title>
+    <meta name="description"
+        content="Suplementos medicinales de última generación. Melena de León y Microdosis de Psilocibina.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍄</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <nav class="navbar">
+        <div class="logo">VITAL <span class="highlight">HONGOS</span></div>
+        <ul class="nav-links">
+            <li><a href="#hero" data-i18n="nav-home">Inicio</a></li>
+            <li><a href="#shop" data-i18n="nav-products">Productos</a></li>
+            <li><a href="#payments" data-i18n="nav-payments">Pagos</a></li>
+            <li><a href="#science" data-i18n="nav-science">Ciencia</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="selector-group">
+                <select id="lang-select" onchange="changeLanguage(this.value)">
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                </select>
+                <select id="curr-select" onchange="changeCurrency(this.value)">
+                    <option value="COP">COP</option>
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="MXN">MXN</option>
+                </select>
+            </div>
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 <span class="cart-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 1. Ultra Premium Parallax Hero -->
+        <section id="hero" class="parallax-container">
+            <div class="parallax-layer layer-bg"></div>
+            <div class="parallax-layer layer-stars"></div>
+            <!-- Dynamic Kit Image Layer Removed -->
+            <!-- <div class="parallax-layer layer-kit">
+                <img src="assets/hero-kit.png" alt="Kit Extractos Esenciales" class="hero-kit-img">
+            </div> -->
+
+            <div class="parallax-content">
+                <h1 class="hero-title">
+                    <span class="block-reveal" data-i18n="hero-title-1">Hongos</span>
+                    <span class="block-reveal highlight" data-i18n="hero-title-2">Medicinales</span>
+                </h1>
+                <p class="hero-subtitle" data-i18n="hero-subtitle">Descubre el poder sanador de las setas y disfruta de
+                    sus propiedades.</p>
+                <a href="#shop" class="btn-primary glow-on-hover" data-i18n="hero-btn">Explorar Catálogo</a>
+            </div>
+
+            <div class="parallax-layer layer-foreground"></div>
+        </section>
+
+        <!-- Product Video (Hero Secondary) -->
+        <section id="hero-video" style="padding: 0; min-height: auto;">
+            <div class="video-container" style="width: 100%; overflow: hidden;">
+                <video autoplay muted loop playsinline style="width: 100%; display: block; object-fit: cover;">
+                    <source src="assets/videoparallaxinteractivodeproductos.mp4" type="video/mp4">
+                    Tu navegador no soporta el tag de video.
+                </video>
+            </div>
+        </section>
+
+        <!-- 2. Product Showcase (Vital Setas Inspired Grid) -->
+        <section id="shop" class="shop-section">
+            <div class="section-header">
+                <h2><span data-i18n="shop-title-1">Nuestros</span> <span class="gradient-text"
+                        data-i18n="shop-title-2">Productos</span></h2>
+                <p data-i18n="shop-subtitle">Formulaciones precisas para biohackers.</p>
+            </div>
+
+            <div class="product-grid">
+
+                <!-- Product 1: Lions Mane -->
+                <article class="product-card" data-aos="fade-up">
+                    <div class="card-media">
+                        <div class="badge">Best Seller</div>
+                        <img src="assets/productlionsmanenew.jpg" alt="Extracto de Melena de León"
+                            class="prod-img default">
+                        <img src="assets/productlionsmanenew.jpg" alt="Melena de León Detalle" class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('lions')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-lions-title">Cápsulas de Melena de León</h3>
+                        <div class="prod-tags">
+                            <span data-i18n="health">🧠 Brain Health</span><span>>30% Beta-glucans</span><span
+                                data-i18n="caps-60">60 Cápsulas</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-lions-benefits">🧠 Mejora memoria • 🔋 Enfoque
+                            sostenido • 🧬 Salud neuronal</div>
+                        <p class="prod-desc" data-i18n="prod-lions-desc">Potencia tu enfoque y claridad mental con doble
+                            extracción orgánica.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="150000">$150.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-lions-title', 150000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 2: Psilocybin Capsules -->
+                <article class="product-card" data-aos="fade-up" data-delay="100">
+                    <div class="card-media">
+                        <div class="badge new">Microdosis</div>
+                        <img src="assets/productpsilocybinnew.jpg" alt="Cápsulas Microdosis de Psilocibina"
+                            class="prod-img default">
+                        <img src="assets/productpsilocybinnew.jpg" alt="Microdosis Detalles" class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('micro')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-micro-title">Cápsulas Microdosis de Psilocibina</h3>
+                        <div class="prod-tags">
+                            <span data-i18n="microdose">🍄 GMO Free</span><span data-i18n="caps-60">60 Cápsulas</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-micro-benefits">🌈 Creatividad • 🧘 Calma mental • ✨
+                            Bienestar emocional</div>
+                        <p class="prod-desc" data-i18n="prod-micro-desc">Desbloquea tu creatividad y encuentra calma
+                            emocional.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="150000">$150.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-micro-title', 150000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 3: The Blend -->
+                <article class="product-card" data-aos="fade-up" data-delay="200">
+                    <div class="card-media">
+                        <div class="badge limited">Sinergia</div>
+                        <img src="assets/productblendnew.jpg" alt="Cápsulas de Melena de León y Psilocibina"
+                            class="prod-img default">
+                        <img src="assets/productblendnew.jpg" alt="Cápsulas de Mezcla Detalles" class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('blend')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-blend-title">Cápsulas de Melena de León y Psilocibina
+                        </h3>
+                        <div class="prod-tags">
+                            <span data-i18n="synergy">🚀 Neurogenesis</span><span data-i18n="synergy">🧬 Full
+                                Spectrum</span><span data-i18n="caps-60">60 Cápsulas</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-blend-benefits">🚀 Máxima neurogénesis • 🧬 Sinergia
+                            total • 🧠 Expansión cognitiva</div>
+                        <p class="prod-desc" data-i18n="prod-blend-desc">La sinergia definitiva para la expansión
+                            cognitiva y neurogénesis.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="150000">$150.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-blend-title', 150000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 4: Shiitake -->
+                <article class="product-card" data-aos="fade-up" data-delay="300">
+                    <div class="card-media">
+                        <div class="badge">Salud</div>
+                        <img src="assets/productshiitakenew.png" alt="Cápsulas de Shiitake" class="prod-img default">
+                        <img src="assets/productshiitakenew.png" alt="Shiitake Detalles" class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('shiitake')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-shiitake-title">Cápsulas de Shiitake</h3>
+                        <div class="prod-tags">
+                            <span data-i18n="health">🛡️ Inmunidad</span><span data-i18n="health">❤️ Corazón
+                                Sano</span><span data-i18n="caps-60">60 Cápsulas</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-shiitake-benefits">🛡️ Inmunidad • ❤️ Salud cardíaca
+                            • ✨ Piel radiante</div>
+                        <p class="prod-desc" data-i18n="prod-shiitake-desc">Refuerza tu sistema inmunológico y mejora la
+                            salud de tu piel.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="130000">$130.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-shiitake-title', 130000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 5: Reishi -->
+                <article class="product-card" data-aos="fade-up" data-delay="400">
+                    <div class="card-media">
+                        <div class="badge">Relax</div>
+                        <img src="assets/productreishinew.png" alt="Cápsulas de Reishi" class="prod-img default">
+                        <img src="assets/productreishinew.png" alt="Reishi Detalles" class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('reishi')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-reishi-title">Cápsulas de Reishi</h3>
+                        <div class="prod-tags">
+                            <span data-i18n="relax">🧘 Calm & Sleep</span><span data-i18n="relax">🌿
+                                Adaptógeno</span><span data-i18n="caps-60">60 Cápsulas</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-reishi-benefits">🧘 Menos estrés • 😴 Sueño profundo
+                            • 🌿 Adaptógeno natural</div>
+                        <p class="prod-desc" data-i18n="prod-reishi-desc">Reduce el estrés y logra un sueño reparador
+                            profundo.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="130000">$130.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-reishi-title', 130000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 6: Turkey Tail -->
+                <article class="product-card" data-aos="fade-up" data-delay="500">
+                    <div class="card-media">
+                        <div class="badge">Digestión</div>
+                        <img src="assets/productturkeytailnew.png" alt="Cápsulas de Cola de Pavo"
+                            class="prod-img default">
+                        <img src="assets/productturkeytailnew.png" alt="Cola de Pavo Detalles" class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('turkey')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-turkey-title">Cápsulas de Cola de Pavo</h3>
+                        <div class="prod-tags">
+                            <span data-i18n="digestion">🦠 Gut Health</span><span data-i18n="digestion">🛡️
+                                Defensas</span><span data-i18n="caps-60">60 Cápsulas</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-turkey-benefits">🦠 Salud intestinal • 🛡️ Defensas •
+                            🧬 Prebiótico natural</div>
+                        <p class="prod-desc" data-i18n="prod-turkey-desc">Optimiza tu salud intestinal y fortalece tus
+                            defensas naturales.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="130000">$130.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-turkey-title', 130000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 7: Psilocybin Chocolate -->
+                <article class="product-card" data-aos="fade-up" data-delay="600">
+                    <div class="card-media">
+                        <div class="badge limited">Especial</div>
+                        <img src="assets/productchocolatenew.png" alt="Chocolatina de Psilocibina"
+                            class="prod-img default">
+                        <img src="assets/productchocolatenew.png" alt="Chocolatina Detalles" class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('chocolate')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-chocolate-title">Chocolatina de Psilocibina</h3>
+                        <div class="prod-tags">
+                            <span data-i18n="special">🍫 Premium Cacao</span><span data-i18n="special">🍄
+                                Psilocybe</span><span>10g</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-chocolate-benefits">🍫 Cacao premium • 🍄 Sabor
+                            exquisito • ✨ Dosis precisa</div>
+                        <p class="prod-desc" data-i18n="prod-chocolate-desc">Experiencia artesanal premium con dosis
+                            precisa para tu bienestar.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="150000">$150.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-chocolate-title', 150000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 8: Mix 7 Hongos -->
+                <article class="product-card" data-aos="fade-up" data-delay="700">
+                    <div class="card-media">
+                        <div class="badge">Súper Mix</div>
+                        <img src="assets/productmix7new.png" alt="Mix 7 Hongos Molidos" class="prod-img default">
+                        <img src="assets/productmix7new.png" alt="Mix 7 Detalles" class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('mix7')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-mix7-title">Mix 7 Hongos Molidos</h3>
+                        <div class="prod-tags">
+                            <span data-i18n="super-mix">🌈 Full Spectrum</span><span>🥄 100g</span><span
+                                data-i18n="super-mix">🌱 Pure Powder</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-mix7-benefits">🌈 Espectro completo • Spoon 100g • 🌱
+                            Pureza garantizada</div>
+                        <p class="prod-desc" data-i18n="prod-mix7-desc">Nutrición integral con el poder de 7 hongos
+                            medicinales puros.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="150000">$150.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-mix7-title', 150000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 9: Psilocybin Powder -->
+                <article class="product-card" data-aos="fade-up" data-delay="800">
+                    <div class="card-media">
+                        <div class="badge new">Puro</div>
+                        <img src="assets/productpsilopowdernew.png" alt="Hongos Molidos Psilocibina"
+                            class="prod-img default">
+                        <img src="assets/productpsilopowdernew.png" alt="Polvo Psilocibina Detalles"
+                            class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('psilopowder')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-psilopowder-title">Hongos Molidos Psilocibina</h3>
+                        <div class="prod-tags">
+                            <span data-i18n="pure">🍄 Cubensis</span><span>🥄 15g</span><span data-i18n="pure">✨ Ultra
+                                Fine</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-psilopowder-benefits">🍄 Cubensis puro • ✨ Ultra fino
+                            • 🥄 Versatilidad total</div>
+                        <p class="prod-desc" data-i18n="prod-psilopowder-desc">Hongos Psilocybe Cubensis de alta pureza
+                            para uso versátil.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="200000">$200.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-psilopowder-title', 200000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product: Kit de Cultivo Fácil -->
+                <article class="product-card" data-aos="fade-up" data-delay="850">
+                    <div class="card-media">
+                        <div class="badge new">Principiantes</div>
+                        <img src="assets/product_kit_cultivo_facil.png" alt="Kit de Cultivo Fácil"
+                            class="prod-img default">
+                        <img src="assets/product_kit_cultivo_facil.png" alt="Kit de Cultivo Detalles"
+                            class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('kitfacil')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-kit-title">Kit de Cultivo Fácil</h3>
+                        <div class="prod-tags">
+                            <span data-i18n="kit">🌱 All-in-One</span><span>💧 Spray Incluido</span><span
+                                data-i18n="easy">✨
+                                Fácil</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-kit-benefits">🌱 Todo incluido • 💧 Spray Vital • ✨
+                            Éxito garantizado</div>
+                        <p class="prod-desc" data-i18n="prod-kit-desc">Comienza tu soberanía micológica hoy mismo con
+                            todo incluido.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="200000">$200.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-kit-title', 200000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 10: Manual de Cultivo PDF -->
+                <article class="product-card" data-aos="fade-up" data-delay="900">
+                    <div class="card-media">
+                        <div class="badge">Digital</div>
+                        <img src="assets/libro.avif" alt="Manual de Cultivo de Hongos" class="prod-img default">
+                        <img src="assets/libro.avif" alt="Manual Detalles" class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('manual')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-manual-title">Manual de Cultivo de Hongos Medicinales PDF
+                        </h3>
+                        <div class="prod-tags">
+                            <span>📚 PDF</span><span>🔬 Cultivo</span><span>🇪� Español</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-manual-benefits">📚 +70 Páginas • 🔬 Guía paso a paso
+                            • 🇪🇸 Idioma Español</div>
+                        <p class="prod-desc" data-i18n="prod-manual-desc">Guía completa paso a paso.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="50000">$50.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-manual-title', 50000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 11: Curso Online -->
+                <article class="product-card" data-aos="fade-up" data-delay="1000">
+                    <div class="card-media">
+                        <div class="badge new">Acceso Inmediato</div>
+                        <img src="assets/cursocultivo.jpg" alt="Curso de Cultivo Online" class="prod-img default">
+                        <img src="assets/cursocultivo.jpg" alt="Curso Detalles" class="prod-img hover">
+                        <div class="quick-view">
+                            <button class="btn-quick" onclick="openProductModal('curso')">Vista Rápida</button>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <h3 class="prod-title" data-i18n="prod-curso-title">Acceso Curso de Cultivo de Hongos Online
+                        </h3>
+                        <div class="prod-tags">
+                            <span>💻 Online</span><span>🍄 Masterclass</span><span>🎓 Certificado</span>
+                        </div>
+                        <div class="prod-benefits" data-i18n="prod-curso-benefits">💻 +15h Video 4K • 🎓 Certificación •
+                            🍄 Grupo VIP</div>
+                        <p class="prod-desc" data-i18n="prod-curso-desc">Aprende con expertos.</p>
+                        <div class="prod-footer">
+                            <span class="price" data-base-price="200000">$200.000</span>
+                            <button class="btn-icon" data-i18n-add
+                                onclick="addToCart('prod-curso-title', 200000)">+</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 2.5 Payments Section -->
+        <section id="payments" class="payments-section">
+            <div class="section-header" data-aos="fade-up">
+                <h2><span data-i18n="payments-title-1">Métodos de</span> <span class="gradient-text"
+                        data-i18n="payments-title-2">Pago</span></h2>
+                <p data-i18n="payments-subtitle">Pagos nacionales e internacionales con total seguridad.</p>
+            </div>
+
+            <!-- Colombia Section -->
+            <div class="payment-category">
+                <h3 class="category-title" data-i18n="pay-col-title">🇨🇴 NACIONAL (COLOMBIA)</h3>
+                <div class="payment-grid">
+                    <!-- PSE -->
+                    <div class="payment-card" data-aos="fade-up">
+                        <div class="pay-badge pse">PSE</div>
+                        <div class="pay-icon-container pse-box">
+                            <span class="local-logo pse">PSE</span>
+                        </div>
+                        <h4 data-i18n="pay-method-pse">PSE</h4>
+                        <p data-i18n="pay-pse-desc">Cualquier Banco.</p>
+                    </div>
+                    <!-- Daviplata -->
+                    <div class="payment-card" data-aos="fade-up" data-delay="100">
+                        <div class="pay-badge daviplata">DAVIPLATA</div>
+                        <div class="pay-icon-container daviplata-box">
+                            <span class="local-logo daviplata">Daviplata</span>
+                        </div>
+                        <h4 data-i18n="pay-method-daviplata">Daviplata</h4>
+                        <p data-i18n="pay-daviplata-desc">Transferencia rápida.</p>
+                    </div>
+                    <!-- Bancolombia -->
+                    <div class="payment-card" data-aos="fade-up" data-delay="200">
+                        <div class="pay-badge bancolombia">BANCOLOMBIA</div>
+                        <div class="pay-icon-container bancolombia-box">
+                            <span class="local-logo bancolombia">Bancolombia</span>
+                        </div>
+                        <h4 data-i18n="pay-method-bancolombia">Bancolombia</h4>
+                        <p data-i18n="pay-bancolombia-desc">Cuenta de Ahorros.</p>
+                    </div>
+                    <!-- Bre-B -->
+                    <div class="payment-card" data-aos="fade-up" data-delay="300">
+                        <div class="pay-badge breb" style="background: #00cc88; color: #fff;">BRE-B</div>
+                        <div class="pay-icon-container nequi-box">
+                            <img src="assets/breb_logo.png" alt="Bre-B Logo" style="max-height: 40px; width: auto;">
+                        </div>
+                        <h4 data-i18n="pay-method-nequi" style="color: #00cc88;">Bre-B</h4>
+                        <p data-i18n="pay-nequi-desc">Pagos inmediatos interbancarios.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- International Section -->
+            <div class="payment-category">
+                <h3 class="category-title" data-i18n="pay-int-title">🌎 INTERNACIONAL</h3>
+                <div class="payment-grid">
+                    <!-- PayPal Card -->
+                    <div class="payment-card" data-aos="fade-up">
+                        <div class="pay-badge paypal">PAYPAL</div>
+                        <div class="pay-icon-container paypal-box">
+                            <span class="paypal-logo">Pay<span>Pal</span></span>
+                        </div>
+                        <h4 data-i18n="pay-int-paypal">PayPal</h4>
+                        <p data-i18n="pay-int-paypal-desc">Aceptamos pagos vía PayPal desde cualquier país.</p>
+                    </div>
+
+                    <!-- Crypto Cards -->
+                    <div class="payment-card qr-card" data-aos="zoom-in">
+                        <div class="qr-badge btc">BTC</div>
+                        <img src="assets/tempbtc.png" alt="QR Bitcoin">
+                        <p>Bitcoin (BTC)</p>
+                        <button class="copy-btn" onclick="copyToClipboard('14U9sBVDRyEfPgR8h9QJatwtrodey4NeH4', this)">
+                            <i class="far fa-copy"></i> <span data-i18n="copy-addr">Copiar</span>
+                        </button>
+                    </div>
+                    <div class="payment-card qr-card" data-aos="zoom-in" data-delay="100">
+                        <div class="qr-badge eth">ETH</div>
+                        <img src="assets/tempeth.png" alt="QR Ethereum">
+                        <p>Ethereum (ETH)</p>
+                        <button class="copy-btn"
+                            onclick="copyToClipboard('0x03bcf280fc5a25730e0ac0302bec4a72a956e5bf', this)">
+                            <i class="far fa-copy"></i> <span data-i18n="copy-addr">Copiar</span>
+                        </button>
+                    </div>
+                    <div class="payment-card qr-card" data-aos="zoom-in" data-delay="200">
+                        <div class="qr-badge usdt">USDT</div>
+                        <img src="assets/tempsusdt.png" alt="QR USDT">
+                        <p>Tether (USDT - TRC20)</p>
+                        <button class="copy-btn" onclick="copyToClipboard('TNkGLYwtjcSk2A9U8cxJzttGeGEgz56hSP', this)">
+                            <i class="far fa-copy"></i> <span data-i18n="copy-addr">Copiar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payments-note" data-aos="fade-up">
+                <p data-i18n="payments-note">Envía el comprobante de transferencia por WhatsApp tras realizar el pago.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Interactive Video Section -->
+        <section id="product-video" style="padding: 0; min-height: auto;">
+            <div class="video-container" style="width: 100%; overflow: hidden;">
+                <video autoplay muted loop playsinline style="width: 100%; display: block; object-fit: cover;">
+                    <source src="assets/videoparallaxinteractivodeproductos.mp4" type="video/mp4">
+                    Tu navegador no soporta el tag de video.
+                </video>
+            </div>
+        </section>
+
+        <!-- 3. Tech/Science Section with Parallax -->
+        <section id="science" class="science-section">
+            <div class="footer-parallax-container">
+                <div class="parallax-layer layer-footer-bg"></div>
+            </div>
+            <div class="science-content">
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <i class="icon">🔬</i>
+                        <h4 data-i18n="tech-1-h">Doble Extracción</h4>
+                        <p data-i18n="tech-1-p">Ultrasonido asistido para máxima biodisponibilidad.</p>
+                    </div>
+                    <div class="tech-item">
+                        <i class="icon">🌿</i>
+                        <h4 data-i18n="tech-2-h">100% Orgánico</h4>
+                        <p data-i18n="tech-2-p">Certificado GMO Free y sin rellenos.</p>
+                    </div>
+                    <div class="tech-item">
+                        <i class="icon">💊</i>
+                        <h4 data-i18n="tech-3-h">Dosis Precisa</h4>
+                        <p data-i18n="tech-3-p">Cápsulas estandarizadas para consumo diario.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Payment/Checkout Modal -->
+    <div id="checkout-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-morphism">
+            <button class="close-modal" onclick="closeCheckout()">×</button>
+
+            <div class="checkout-layout">
+                <div class="checkout-summary">
+                    <h3 data-i18n="order-summary">Resumen del Pedido</h3>
+                    <ul id="cart-items-list">
+                        <!-- Items injected by JS -->
+                    </ul>
+                    <div class="total-row">
+                        <span data-i18n="order-total">Total</span>
+                        <span id="cart-total">$0</span>
+                    </div>
+                </div>
+
+                <div class="checkout-form">
+                    <h3 data-i18n="order-confirm">Confirmar Pedido</h3>
+                    <form id="payment-form" onsubmit="processPayment(event)">
+                        <div class="form-group">
+                            <label data-i18n="cust-name">Nombre Completo</label>
+                            <input type="text" id="cust-name" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group" id="form-group-id">
+                                <label data-i18n="cust-id">Cédula / ID</label>
+                                <input type="text" id="cust-id" placeholder="Documento" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="cust-phone">Celular</label>
+                                <input type="tel" id="cust-phone" placeholder="Tu número" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="cust-address">Dirección de Envío</label>
+                            <input type="text" id="cust-address" placeholder="Barrio y Dirección" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="cust-city">Ciudad</label>
+                            <input type="text" id="cust-city" placeholder="Ej: Bogotá" required>
+                        </div>
+                        <button type="submit" class="btn-pay" data-i18n="btn-whatsapp">Pedir por WhatsApp 🍄</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal (Dynamic) -->
+    <div id="product-modal" class="modal-overlay hidden">
+        <div class="modal-content product-detail-content glass-morphism">
+            <button class="close-modal" onclick="closeProductModal()">×</button>
+            <div id="modal-body">
+                <!-- Content Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/573195915248" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 32 32" class="whatsapp-icon">
+            <path
+                d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.733 5.586 2.152 8.017l-1.928 7.035 7.203-1.89c2.477 1.349 5.275 2.06 8.125 2.06 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.356c-2.454 0-4.862-0.655-6.966-1.895l-0.5-0.297-4.303 1.13 1.15-4.204-0.326-0.518c-1.36-2.164-2.079-4.66-2.079-7.215 0-7.525 6.121-13.644 13.644-13.644s13.644 6.121 13.644 13.644-6.121 13.644-13.644 13.644zM22.083 18.966c-0.334-0.167-1.976-0.975-2.281-1.086s-0.528-0.167-0.75 0.167c-0.223 0.334-0.863 1.086-1.058 1.309s-0.39 0.25-0.724 0.083c-0.334-0.167-1.41-0.52-2.685-1.658-0.992-0.885-1.662-1.978-1.857-2.312s-0.021-0.515 0.146-0.681c0.15-0.15 0.334-0.39 0.5-0.584s0.223-0.334 0.334-0.556 0.056-0.417-0.028-0.584c-0.083-0.167-0.75-1.808-1.028-2.476s-0.543-0.553-0.75-0.563c-0.211-0.011-0.452-0.013-0.694-0.013s-0.64 0.091-0.975 0.457c-0.334 0.334-1.28 1.252-1.28 3.052s1.309 3.535 1.493 3.784c0.183 0.25 2.574 3.93 6.236 5.513 0.87 0.377 1.55 0.602 2.081 0.77 0.874 0.278 1.67 0.239 2.299 0.145 0.701-0.104 1.976-0.807 2.253-1.586s0.278-1.447 0.195-1.586c-0.083-0.141-0.306-0.223-0.64-0.39z"
+                fill="currentColor"></path>
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
